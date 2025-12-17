@@ -8,10 +8,6 @@ body {
   background: #020617;
 }
 
-:root {
-  --maze-size: min(65vmin, 720px);
-}
-
 #root {
   width: 100%;
   height: 100%;
@@ -612,57 +608,6 @@ h1 {
   overflow: auto;
   min-height: 0;
 }
-
-/* ===== Maze Grid Styling ===== */
-.maze-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 8px;
-}
-
-.maze-board {
-  position: relative;
-  background-color: #020617;
-  padding: 6px;
-  border: 1px solid #3b82f6;
-  box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
-  width: var(--maze-size);
-  height: var(--maze-size);
-  box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.maze-overlay {
-  position: absolute;
-  inset: 0;
-  background-color: #000;
-  opacity: 0.88;
-  transition: opacity 0.4s ease-in-out;
-  z-index: 40;
-  pointer-events: none;
-}
-.maze-overlay.lit { opacity: 0; }
-
-.maze-grid {
-  display: grid;
-  z-index: 50;
-  box-sizing: border-box;
-}
-
-.maze-cell {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
-.player-cell { width: 95%; height: 95%; z-index: 100; }
-.end-flag { z-index: 90; animation: pulse 1s infinite alternate; }
 
 /* ===== Footer Section ===== */
 .game-footer {

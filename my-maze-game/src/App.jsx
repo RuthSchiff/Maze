@@ -263,8 +263,8 @@ function App() {
                 <span className="victory-stat-value">{Math.floor(time / 60)}:{(time % 60).toString().padStart(2, '0')}</span>
               </div>
             </div>
-            <p className="victory-message">You're a champion! 👑</p>
-            <button onClick={handleNewGame} className="reset-button" style={{ padding: '15px 40px', marginTop: '25px', fontSize: '1.1rem' }}>New Game</button>
+            <p className="victory-message">You're a champion! 👑 </p>
+            <button onClick={handleNewGame} className="reset-button" style={{ padding: '15px 40px', marginTop: '25px', fontSize: '1.1rem' }}>משחק חדש</button>
           </div>
         </div>
       )}
@@ -318,9 +318,20 @@ function App() {
         .swing-right { animation: swing 5s infinite ease-in-out; }
         .swing-left { animation: swing 5.5s infinite ease-in-out reverse; }
         @keyframes swing { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-3deg); } }
-        .victory-modal { position: fixed; inset: 0; background: rgba(2,6,23,0.9); display: flex; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(12px); }
-        .victory-card { background: #1e293b; padding: 40px; border-radius: 25px; text-align: center; border: 2px solid #10b981; }
-        .victory-title { font-size: 3rem; color: #10b981; margin: 0; }
+        .victory-modal { position: fixed; inset: 0; background: rgba(2,6,23,0.92); display: flex; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(12px); animation: fadeIn 300ms ease-out; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .victory-card { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); padding: 50px 45px; border-radius: 30px; text-align: center; border: 2px solid #10b981; box-shadow: 0 0 50px rgba(16, 185, 129, 0.3), inset 0 0 30px rgba(16, 185, 129, 0.05); animation: scaleIn 400ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+        @keyframes scaleIn { from { transform: scale(0.85) translateY(20px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+        .victory-emoji { font-size: 4rem; margin-bottom: 15px; animation: bounce 600ms cubic-bezier(0.68, -0.55, 0.265, 1.55) infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        .victory-title { font-size: 3.5rem; color: #10b981; margin: 0 0 10px 0; font-weight: 900; letter-spacing: 1px; text-shadow: 0 0 20px rgba(16, 185, 129, 0.4); }
+        .victory-subtitle { font-size: 1.3rem; color: #cbd5e1; margin: 0 0 25px 0; font-weight: 500; }
+        .victory-stats { display: flex; gap: 30px; justify-content: center; margin: 30px 0; }
+        .victory-stat { background: rgba(16, 185, 129, 0.08); padding: 20px 25px; border-radius: 15px; border: 1px solid rgba(16, 185, 129, 0.2); }
+        .victory-stat-label { display: block; font-size: 0.9rem; color: #10b981; font-weight: bold; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+        .victory-stat-value { display: block; font-size: 2rem; color: #ffffff; font-weight: 900; }
+        .victory-message { font-size: 1.4rem; color: #fde047; margin: 20px 0; font-weight: bold; animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
       `}</style>
     </div>
   );
